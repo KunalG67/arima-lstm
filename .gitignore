@@ -1,5 +1,8 @@
 data/
-outputs/
+outputs/*
+!outputs/plots/
+outputs/plots/*
+!outputs/plots/forecast_comparison.png
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

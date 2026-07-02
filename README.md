@@ -29,6 +29,12 @@ Ljung-Box test at lag 10: **statistic = 11.45, p = 0.3237** — residuals are st
 
 The hybrid did not improve on the ARIMA baseline. White-noise residuals contain no learnable temporal pattern, so the LSTM's output on them is effectively noise, which adds variance to an already-adequate constant forecast. This is the expected, correct outcome for near-random-walk daily returns on a liquid stock — not a bug. The Ljung-Box check is what lets the pipeline diagnose this in advance rather than discovering it only from the final metrics.
 
+## Forecast Comparison
+
+![ARIMA vs Hybrid forecast comparison](outputs/plots/forecast_comparison.png)
+
+Actual test-set log returns (solid) vs ARIMA-only constant forecast (dashed) vs Hybrid ARIMA+LSTM forecast (dashed), plotted over the 9-month walk-forward test period.
+
 ## How to Run
 
 ```bash
